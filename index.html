@@ -12,6 +12,7 @@
       name="description"
       content="eliciao12 portfolio"
     />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -45,7 +46,7 @@
           <article class="widget-card">
             <div class="widget-header">
               <span class="widget-label">Local Time</span>
-              <span class="widget-tag">CET / UTC+1</span>
+              <span id="cet-zone" class="widget-tag">ITALY TIME</span>
             </div>
             <div class="clock-display">
               <div id="cet-clock" class="clock-digits">--:--:--</div>
@@ -76,10 +77,12 @@
               >
                 <img
                   id="lastfm-svg"
-                  src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=eliciao&count=1&theme=transparent&text_color=f1f5f9&artist_color=94a3b8&meta_color=64748b&accent_color=f43f5e&width=380"
                   alt="Last.fm listening activity for eliciao"
-                  loading="eager"
+                  loading="lazy"
                 />
+                <span id="lastfm-placeholder" class="lastfm-placeholder">
+                  Listening status is off until you allow optional content.
+                </span>
               </a>
             </div>
           </article>
@@ -216,11 +219,59 @@
 
       <footer class="colophon-footer">
         <p>&copy; 2026 eliciao12.eu</p>
-        <p><a href="https://github.com/eliciao12/eliciao12.eu" target="_blank" rel="noreferrer">Source code</a></p>
+        <p>
+          <a href="privacy.html">Privacy</a>
+          <span aria-hidden="true">&nbsp;&bull;&nbsp;</span>
+          <button id="privacy-settings-btn" class="footer-button" type="button">Consent settings</button>
+          <span aria-hidden="true">&nbsp;&bull;&nbsp;</span>
+          <a href="https://github.com/eliciao12/eliciao12.eu" target="_blank" rel="noreferrer noopener">Source code</a>
+        </p>
       </footer>
     </div>
 
     <div id="toast" class="toast-container" role="status" aria-live="polite"></div>
+
+    <div id="privacy-banner" class="privacy-banner" role="dialog" aria-modal="true" aria-labelledby="privacy-banner-title" hidden>
+      <div class="privacy-popup-card">
+        <div class="privacy-banner-content">
+          <h2 id="privacy-banner-title">Privacy choices</h2>
+          <p>
+            External widgets use GitHub and Last.fm and can share technical data such as your IP address.
+            I also use the visitor counter only after you agree.
+          </p>
+          <p><a href="privacy.html" target="_blank" rel="noopener">Read the privacy notice</a></p>
+        </div>
+        <div class="privacy-banner-actions">
+          <button id="privacy-reject-btn" class="privacy-btn secondary" type="button">Reject optional</button>
+          <button id="privacy-settings-btn-banner" class="privacy-btn secondary" type="button">Choose</button>
+          <button id="privacy-accept-btn" class="privacy-btn primary" type="button">Allow optional</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="privacy-modal" class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" hidden>
+      <div class="privacy-modal-card">
+        <h2 id="privacy-modal-title">Consent settings</h2>
+        <label class="consent-row">
+          <span>
+            <strong>Essential preferences</strong>
+            <small>Stores theme and consent choices locally. No external request is needed.</small>
+          </span>
+          <input type="checkbox" checked disabled />
+        </label>
+        <label class="consent-row" for="external-consent">
+          <span>
+            <strong>External widgets</strong>
+            <small>Loads Last.fm and GitHub activity and enables the visitor counter.</small>
+          </span>
+          <input id="external-consent" type="checkbox" />
+        </label>
+        <div class="privacy-modal-actions">
+          <button id="privacy-modal-reject" class="privacy-btn secondary" type="button">Reject optional</button>
+          <button id="privacy-modal-save" class="privacy-btn primary" type="button">Save choices</button>
+        </div>
+      </div>
+    </div>
 
     <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Scroll to top" title="Back to top">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -228,6 +279,6 @@
       </svg>
     </button>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
