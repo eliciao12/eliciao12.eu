@@ -260,6 +260,10 @@ body {
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
+.clock-card {
+  justify-content: flex-start;
+}
+
 .widget-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-hover);
